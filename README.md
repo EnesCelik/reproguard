@@ -45,9 +45,13 @@ existing tools already do well:
    Rebuild (see below), to avoid duplicating a well-resourced effort that
    already does this at scale.
 
-Output: a public, machine-readable trust signal per project/test (see
-`schema/trust-signal.schema.json`), queryable via a small API and usable
-from CI.
+Output:
+- A public, machine-readable trust signal per project/test (see
+  `schema/trust-signal.schema.json`), queryable via a small, read-only API
+  and usable from CI.
+- A public web dashboard for maintainers: build-hash comparisons, per-test
+  pass/fail rates, and interrupted-run status, plus an opt-in form for
+  maintainers to submit their repository to the pilot.
 
 ## Relationship to existing projects
 
