@@ -31,11 +31,13 @@ boundaries will change once development starts.
 ```
 
 Scope note: flaky-test detection runs across all four tools/ecosystems
-(Maven, Gradle, pip, npm). Build-reproducibility is produced by ReproGuard
-itself only for Maven/Gradle (Java) — a gap existing tooling doesn't cover.
-For pip and npm, the reproducibility field is populated by ingesting Google
-OSS Rebuild's published attestations, not by re-running our own rebuild
-checks — see `buildReproducibility.source` in the schema.
+(Maven, Gradle, pip, npm). For reproducibility, ReproGuard republishes an
+existing signal wherever one already exists — Google OSS Rebuild's
+published attestations for pip and npm, Reproducible Central's rebuild
+results for Maven/Gradle projects that already have a submitted
+`.buildspec` recipe — and only runs its own rebuild-and-diff logic for a
+project neither already covers. See `buildReproducibility.source` in the
+schema.
 
 Validation: detector output is checked against the idoft labeled dataset
 (precision/recall), not only self-reported confidence.
