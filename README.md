@@ -24,29 +24,43 @@ evidence."
 
 ## Approach (phase 1 scope)
 
-- Target ecosystem: **Java/JVM**, chosen because the existing labeled dataset
-  ([idoft / International Dataset of Open Source Flaky Tests](https://github.com/TestingResearchIllinois/idoft))
-  gives a ground truth to validate against.
-- Method: rerun-based detection (run a project's test suite N times under
-  controlled conditions, measure pass/fail variance per test) plus the
-  category heuristics documented in the flaky-test literature
-  (order-dependency, async/timing waits, concurrency).
-- Output: a public, machine-readable trust signal per project/test (see
-  `schema/trust-signal.schema.json`), queryable via a small API and usable
-  from CI.
-- Success criteria: precision/recall against the idoft ground-truth set, not
-  self-reported confidence.
+ReproGuard addresses two problems across four build-tool ecosystems —
+**Maven, Gradle** (Java/JVM), **pip** (Python/PyPI) and **npm**
+(JavaScript) — but not symmetrically, to avoid duplicating work that
+existing tools already do well:
+
+1. **Flaky-test detection** — produced by ReproGuard itself, for all four
+   tools/ecosystems. Method: rerun-based detection (run a project's test
+   suite N times under controlled conditions, measure pass/fail variance per
+   test) plus the category heuristics documented in the flaky-test
+   literature (order-dependency, async/timing waits, concurrency).
+   Validation: precision/recall against the
+   [idoft / International Dataset of Open Source Flaky Tests](https://github.com/TestingResearchIllinois/idoft)
+   ground truth, which is Java-heavy — so Java/Maven-Gradle is the first
+   ecosystem brought to validated quality, with pip and npm following.
+2. **Build-reproducibility signal** — produced by ReproGuard only for
+   **Maven/Gradle (Java)**, which existing reproducibility tooling does not
+   cover. For **npm and pip**, ReproGuard does not re-verify reproducibility
+   itself; it ingests and republishes the existing signal from Google OSS
+   Rebuild (see below), to avoid duplicating a well-resourced effort that
+   already does this at scale.
+
+Output: a public, machine-readable trust signal per project/test (see
+`schema/trust-signal.schema.json`), queryable via a small API and usable
+from CI.
 
 ## Relationship to existing projects
 
 - **reproducible-builds.org** — verifies build determinism across many
-  distributions (Debian, Arch, coreboot, F-Droid, NixOS, and others).
-  ReproGuard does not duplicate this; it can ingest reproducibility signals
-  as additional context for a project's overall trust profile.
+  distributions (Debian, Arch, coreboot, F-Droid, NixOS, and others), at the
+  distribution/package level. ReproGuard does not duplicate this; it can
+  ingest reproducibility signals as additional context for a project's
+  overall trust profile.
 - **Google OSS Rebuild** — verifies published-artifact provenance for npm,
-  PyPI and crates.io at scale, with SLSA attestation. Same relationship:
-  complementary input, not a competing effort. ReproGuard does not attempt
-  package-registry rebuild verification.
+  PyPI and crates.io at scale, with SLSA attestation. ReproGuard treats this
+  as the authoritative reproducibility signal for npm and pip, and does not
+  attempt to reproduce that work; ReproGuard's own reproducibility checks
+  are limited to Maven/Gradle (Java), which OSS Rebuild does not cover.
 - **idoft / iDFlakies / FlakeFlagger** — academic flaky-test datasets and
   research. ReproGuard treats these as validation ground truth, not as
   something it replaces.

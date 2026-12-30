@@ -11,7 +11,10 @@
       "required": ["repository", "ecosystem"],
       "properties": {
         "repository": { "type": "string", "description": "Canonical VCS URL" },
-        "ecosystem": { "type": "string", "enum": ["java-jvm"] },
+        "ecosystem": {
+          "type": "string",
+          "enum": ["java-maven", "java-gradle", "python-pip", "javascript-npm"]
+        },
         "commit": { "type": "string" }
       }
     },
@@ -49,17 +52,23 @@
         }
       }
     },
+    "buildReproducibility": {
+      "type": "object",
+      "description": "Reproducibility signal. ReproGuard only PRODUCES this for java-maven/java-gradle; for python-pip and javascript-npm it is ingested read-only from Google OSS Rebuild, never re-verified.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["reproguard", "oss-rebuild", "reproducible-builds.org", "none"],
+          "description": "reproguard: produced by this project (java-maven/java-gradle only). oss-rebuild/reproducible-builds.org: ingested external signal (python-pip, javascript-npm). none: no signal available."
+        },
+        "status": { "type": "string" }
+      }
+    },
     "externalSignals": {
       "type": "object",
-      "description": "Optional references to complementary signals (not produced by ReproGuard).",
+      "description": "Other optional references to complementary signals (not produced by ReproGuard).",
       "properties": {
-        "buildReproducibility": {
-          "type": "object",
-          "properties": {
-            "source": { "type": "string", "enum": ["reproducible-builds.org", "oss-rebuild", "none"] },
-            "status": { "type": "string" }
-          }
-        }
+        "notes": { "type": "string" }
       }
     }
   }

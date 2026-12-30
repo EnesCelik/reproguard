@@ -30,9 +30,12 @@ boundaries will change once development starts.
           +---------------+  +---------------+
 ```
 
-External signals (e.g. reproducible-builds.org, OSS Rebuild attestations) are
-optional inputs referenced in a signal document, not produced by this
-project — see `externalSignals` in the schema.
+Scope note: flaky-test detection runs across all four tools/ecosystems
+(Maven, Gradle, pip, npm). Build-reproducibility is produced by ReproGuard
+itself only for Maven/Gradle (Java) — a gap existing tooling doesn't cover.
+For pip and npm, the reproducibility field is populated by ingesting Google
+OSS Rebuild's published attestations, not by re-running our own rebuild
+checks — see `buildReproducibility.source` in the schema.
 
 Validation: detector output is checked against the idoft labeled dataset
 (precision/recall), not only self-reported confidence.
