@@ -54,12 +54,12 @@
     },
     "buildReproducibility": {
       "type": "object",
-      "description": "Reproducibility signal. ReproGuard only PRODUCES this for java-maven/java-gradle; for python-pip and javascript-npm it is ingested read-only from Google OSS Rebuild, never re-verified.",
+      "description": "Reproducibility signal, gap-fill model: ReproGuard republishes an existing signal wherever one already exists (OSS Rebuild for python-pip/javascript-npm; Reproducible Central for java-maven/java-gradle), and only produces its own rebuild-and-diff result for a project neither already covers.",
       "properties": {
         "source": {
           "type": "string",
-          "enum": ["reproguard", "oss-rebuild", "reproducible-builds.org", "none"],
-          "description": "reproguard: produced by this project (java-maven/java-gradle only). oss-rebuild/reproducible-builds.org: ingested external signal (python-pip, javascript-npm). none: no signal available."
+          "enum": ["reproguard", "oss-rebuild", "reproducible-central", "none"],
+          "description": "reproguard: ReproGuard ran its own rebuild-and-diff because no existing coverage was found. oss-rebuild: ingested from Google OSS Rebuild (python-pip, javascript-npm). reproducible-central: ingested from Reproducible Central (java-maven, java-gradle), only where a .buildspec recipe already exists there. none: no signal available."
         },
         "status": { "type": "string" }
       }
