@@ -63,4 +63,8 @@ Apache License 2.0 — see [LICENSE](LICENSE).
 
 ## Status / contact
 
-Pre-code, scope and schema stage. Maintained by Enes Çelik, Mete and Mustafa.
+Pre-code, scope and schema stage.
+
+Applicant organisation: VersHub.
+Team: Enes Çelik, Mete and Mustafa (development); Ayşenur Çelik (project
+coordination).
