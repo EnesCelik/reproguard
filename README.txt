@@ -116,5 +116,11 @@ Status / contact
 Pre-code, scope and schema stage.
 
 Applicant organisation: VersHub.
-Team: Enes Celik, Mete and Mustafa (development); Aysenur Celik (project
-coordination).
+
+Team:
+- Ahmet Enes Celik - Flaky Classifier, Diffing, Schema & CI Examples.
+  GitHub: github.com/EnesCelik
+- Mete Arslan - Dashboard, API & Opt-in Form. metearslan.work
+- Mustafa Kirilmaz - Sandbox, Runner, Storage & Attestation Ingestion.
+  linkedin.com/in/mustafa-k-4b6b687a
+- Aysenur Celik - CEO & Coordination, Outreach & Budget.
