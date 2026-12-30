@@ -5,8 +5,9 @@ projects. It focuses on a gap that existing supply-chain tooling does not
 cover: **test suite reliability**.
 
 Build-reproducibility verification (e.g. [reproducible-builds.org](https://reproducible-builds.org/),
-[Google OSS Rebuild](https://github.com/google/oss-rebuild)) already checks
-whether a published artifact matches its claimed source. ReproGuard is a
+[Google OSS Rebuild](https://github.com/google/oss-rebuild),
+[Reproducible Central](https://github.com/jvm-repo-rebuild/reproducible-central))
+already checks whether a published artifact matches its claimed source. ReproGuard is a
 complementary layer: it detects and reports **flaky tests** — tests that pass
 or fail non-deterministically — which silently erode a project's ability to
 catch real regressions.
@@ -38,12 +39,18 @@ existing tools already do well:
    [idoft / International Dataset of Open Source Flaky Tests](https://github.com/TestingResearchIllinois/idoft)
    ground truth, which is Java-heavy — so Java/Maven-Gradle is the first
    ecosystem brought to validated quality, with pip and npm following.
-2. **Build-reproducibility signal** — produced by ReproGuard only for
-   **Maven/Gradle (Java)**, which existing reproducibility tooling does not
-   cover. For **npm and pip**, ReproGuard does not re-verify reproducibility
-   itself; it ingests and republishes the existing signal from Google OSS
-   Rebuild (see below), to avoid duplicating a well-resourced effort that
-   already does this at scale.
+2. **Build-reproducibility signal** — for **npm and pip**, ReproGuard does
+   not re-verify reproducibility itself; it ingests and republishes the
+   existing signal from Google OSS Rebuild (see below). For **Maven/Gradle
+   (Java)**, a dedicated effort already exists too: Reproducible Central
+   rebuilds and verifies Maven Central releases at real scale (3,785
+   releases across 659 projects at last published count), but coverage is
+   opt-in — a project only appears once someone has written and submitted
+   a `.buildspec` recipe for it. ReproGuard consumes Reproducible Central's
+   result wherever a pilot repository already has one, and runs its own
+   rebuild-and-diff logic only for repositories that don't yet — ideally
+   contributing the recipe upstream afterward rather than permanently
+   duplicating coverage.
 
 Output:
 - A public, machine-readable trust signal per project/test (see
@@ -63,8 +70,15 @@ Output:
 - **Google OSS Rebuild** — verifies published-artifact provenance for npm,
   PyPI and crates.io at scale, with SLSA attestation. ReproGuard treats this
   as the authoritative reproducibility signal for npm and pip, and does not
-  attempt to reproduce that work; ReproGuard's own reproducibility checks
-  are limited to Maven/Gradle (Java), which OSS Rebuild does not cover.
+  attempt to reproduce that work.
+- **Reproducible Central** — the Java/JVM effort within
+  reproducible-builds.org; rebuilds and verifies Maven Central releases at
+  scale (3,785 releases / 659 projects at last published count), though only
+  for projects with a submitted `.buildspec` recipe. ReproGuard treats its
+  result as authoritative wherever one already exists, and only runs its own
+  Maven/Gradle rebuild-and-diff logic for repositories that don't —
+  contributing recipes upstream where practical rather than duplicating
+  coverage.
 - **idoft / iDFlakies / FlakeFlagger** — academic flaky-test datasets and
   research. ReproGuard treats these as validation ground truth, not as
   something it replaces.
