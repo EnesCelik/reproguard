@@ -103,6 +103,13 @@ tests are unreliable and why. Secondary consumers: package registries,
 distro maintainers and CI platforms that want an aggregate reliability
 signal.
 
+AI use
+------
+
+AI tools are used only to check dependencies and third-party code for
+known security vulnerabilities, not to write this document, the project
+code, or the funding proposal.
+
 License
 -------
 
