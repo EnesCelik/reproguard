@@ -50,8 +50,8 @@ do well:
    re-verify reproducibility itself; it ingests and republishes the
    existing signal from Google OSS Rebuild (see below). For Maven/Gradle
    (Java), a dedicated effort already exists too: Reproducible Central
-   rebuilds and verifies Maven Central releases at real scale (3,785
-   releases across 659 projects at last published count), but coverage
+   rebuilds and verifies Maven Central releases at real scale (8,660
+   releases across 914 projects at last published count), but coverage
    is opt-in -- a project only appears once someone has written and
    submitted a .buildspec recipe for it. ReproGuard consumes
    Reproducible Central's result wherever a pilot repository already
@@ -84,7 +84,7 @@ Relationship to existing projects
 
 - Reproducible Central -- the Java/JVM effort within
   reproducible-builds.org; rebuilds and verifies Maven Central releases
-  at scale (3,785 releases / 659 projects at last published count),
+  at scale (8,660 releases / 914 projects at last published count),
   though only for projects with a submitted .buildspec recipe.
   ReproGuard treats its result as authoritative wherever one already
   exists, and only runs its own Maven/Gradle rebuild-and-diff logic for
